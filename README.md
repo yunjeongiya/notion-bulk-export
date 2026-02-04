@@ -124,6 +124,22 @@ All Notion property types are supported:
 
 title, rich_text, number, checkbox, select, multi_select, status, date, people, files, url, email, phone_number, formula, relation, rollup, created_time, last_edited_time, created_by, last_edited_by
 
+## Comparison with Other Tools
+
+| Tool | Output Format | Async | Checkpoint & Resume | All Property Types |
+|------|--------------|-------|--------------------|--------------------|
+| [notion-exporter](https://pypi.org/project/notion-exporter/) | Markdown | Yes | No | No |
+| [python-notion-exporter](https://github.com/Strvm/python-notion-exporter) | Markdown/HTML/PDF | No | No | No |
+| [notion4ever](https://github.com/MerkulovDaniil/notion4ever) | Markdown + HTML | No | No | No |
+| [notion-exporter (TS)](https://github.com/yannbolliger/notion-exporter) | Markdown + CSV | No | No | No |
+| **notion-bulk-export** | **JSON + CSV** | **Yes** | **Yes** | **Yes** |
+
+**Key differences:**
+
+- **Structured data output**: Other tools focus on rendering pages to Markdown. This tool outputs structured JSON/CSV, which is better suited for data analysis, AI/ML pipelines, and migrations.
+- **Checkpoint & resume**: No other tool saves progress during export. If your export of 3,000 pages gets interrupted at page 2,500, this tool picks up where it left off instead of starting over.
+- **Database-focused**: Most tools are page-tree exporters. This tool is designed specifically for exporting Notion database records with all their properties.
+
 ## Requirements
 
 - Python 3.10+

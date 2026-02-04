@@ -124,6 +124,22 @@ $ notion-bulk-export --database-id abc123
 
 title, rich_text, number, checkbox, select, multi_select, status, date, people, files, url, email, phone_number, formula, relation, rollup, created_time, last_edited_time, created_by, last_edited_by
 
+## 다른 도구와 비교
+
+| 도구 | 출력 형식 | 비동기 | 체크포인트 & 이어하기 | 전체 속성 타입 |
+|------|----------|-------|---------------------|--------------|
+| [notion-exporter](https://pypi.org/project/notion-exporter/) | Markdown | O | X | X |
+| [python-notion-exporter](https://github.com/Strvm/python-notion-exporter) | Markdown/HTML/PDF | X | X | X |
+| [notion4ever](https://github.com/MerkulovDaniil/notion4ever) | Markdown + HTML | X | X | X |
+| [notion-exporter (TS)](https://github.com/yannbolliger/notion-exporter) | Markdown + CSV | X | X | X |
+| **notion-bulk-export** | **JSON + CSV** | **O** | **O** | **O** |
+
+**핵심 차이점:**
+
+- **구조화된 데이터 출력**: 다른 도구들은 페이지를 Markdown으로 렌더링하는 데 집중한다. 이 도구는 구조화된 JSON/CSV를 출력하므로 데이터 분석, AI/ML 파이프라인, 마이그레이션에 더 적합하다.
+- **체크포인트 & 이어하기**: 다른 도구는 Export 중간 진행 상황을 저장하지 않는다. 3,000개 페이지 중 2,500개째에서 중단되면, 이 도구는 처음부터 다시 시작하지 않고 이어서 진행한다.
+- **데이터베이스 특화**: 대부분의 도구는 페이지 트리를 탐색해서 내보낸다. 이 도구는 Notion 데이터베이스 레코드를 모든 속성과 함께 추출하도록 설계되었다.
+
 ## 요구 사항
 
 - Python 3.10+
